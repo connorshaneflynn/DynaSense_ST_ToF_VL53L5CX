@@ -1,0 +1,24 @@
+{
+    "files.associations": {
+        "copycode": "from ast import Raise from gpiozero import LED, PWMLED, Button from time import sleep, time from random import uniform  L1 = PWMLED(led1) L2 = PWMLED(led2) Ls = PWMLED(led3)  P1 = Button(button1) P2 = Button(button2)  while True:     # Initialize     L1.off()     L2.off()     Ls.on()      status_L1 = False     status_L2 = False      # Start game     while True:         if P1.is_pressed and not L1.is_lit:             L1.pulse()         if P2.is_pressed and not L2.is_lit:             L2.pulse()         if P1.is_pressed and P2.is_pressed:             L1.on()             L2.on()             Ls.pulse()             break              while True:         if not P1.is_pressed and not status_L1:             L1.blink(0.2,0.2,0,0,4)             status_L1 = True         if not P2.is_pressed and not status_L1:             L2.blink(0.2,0.2,0,0,4)             status_L2 = True         if not P1.is_pressed and not P2.is_pressed:             status_L1 = False             status_L2 = False             sleep(1.6)             break      # Game     win = -1     timer = uniform(3, 12)     sleep(timer)      L1.on()     L2.on()      while True:         print(\"Check P1 at {}\".format(time()))         if P1.is_pressed:             win = 1             break         print(\"Check P2 at {}\".format(time()))         if P2.is_pressed:             win = 2             break          sleep(0.5)     if win == 1:         L2.off()         L1.blink(0.2,0.2,0,0,7) # Mabe something fancier?     elif win == 2:         L1.off()         L1.blink(0.2,0.2,0,0,7)     else:         print(\"Can't find a winner\")         break          sleep(3)",
+        "stm32l4xx_hal.h": "c",
+        "stm32l4xx_hal_conf.h": "c",
+        "platform.h": "c",
+        "vl53l4cd_api.h": "c",
+        "stm32l4xx.h": "c",
+        "stm32l4xx_hal_i2c.h": "c",
+        "vl53l5cx_platform.h": "c",
+        "vl53l5cx_api.h": "c",
+        "main.h": "c",
+        "usb_device.h": "c",
+        "usbd_def.h": "c",
+        "usbd_conf.h": "c",
+        "usbd_cdc_if.h": "c",
+        "string.h": "c",
+        "stdio.h": "c",
+        "new": "c",
+        "typeinfo": "c",
+        "vl53l5cx_ranging_twosensors.h": "c",
+        "vl53l5cx_ranging.h": "c"
+    }
+}
